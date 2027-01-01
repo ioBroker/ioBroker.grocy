@@ -24,7 +24,7 @@
     "url": "https://github.com/ioBroker/ioBroker.grocy/issues"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.22.2"
   },
   "main": "build/main.js",
   "files": [
@@ -50,6 +50,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "watch": "tsc -p tsconfig.json --watch",
+    "check": "tsc --noEmit",
     "lint": "eslint -c eslint.config.mjs",
     "test:package": "mocha test/package.js --exit",
     "test:unit": "mocha test/unit/*.test.js --exit",

@@ -141,6 +141,10 @@ Grocy is a project of Bernd Bestel. Its logo is used under the MIT License of Gr
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Node.js 22.22.2 or newer is required
+- (@GermanBluefox) The types are checked in the tests on GitHub
+
 ### 0.0.1 (2027-01-01)
 - (@GermanBluefox) initial release
 
