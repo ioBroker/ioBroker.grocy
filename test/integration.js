@@ -136,7 +136,9 @@ tests.integration(path.join(__dirname, '..'), {
                 const batteries = await send('getBatteries', {});
                 assert.equal(batteries[0].value, '1');
                 const config = real ?? { url: fake.url, apiKey: KEY };
-                assert.match((await send('test', config)).result, /^Grocy \d/);
+                const answer = await send('test', config);
+                assert.equal(answer.result, 'connected');
+                assert.match(answer.args[0], /^\d+\.\d+/);
                 assert.match((await send('test', { ...config, apiKey: 'wrong' })).error, /API key/);
                 assert.equal((await send('consume', { product: 'Caviar' })).error, 'There is no product "Caviar" in Grocy');
                 assert.equal((await send('open', { product: 'Cookies' })).result.product, 'Cookies');

@@ -46,6 +46,9 @@
           "label": "Test connection",
           "variant": "contained",
           "showProcess": true,
+          "result": {
+            "connected": "Connected to Grocy %s"
+          },
           "jsonData": "{\"url\": ${JSON.stringify(data.url || '')}, \"apiKey\": ${JSON.stringify(data.apiKey || '')}, \"ignoreCertificate\": ${!!data.ignoreCertificate}}",
           "newLine": true,
           "xs": 12,

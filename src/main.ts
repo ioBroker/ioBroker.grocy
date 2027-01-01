@@ -392,7 +392,8 @@ class Grocy extends utils.Adapter {
                 timeoutMs: 8000,
             });
             const info = await client.get<ApiSystemInfo>('/system/info');
-            return { result: `Grocy ${info.grocy_version.Version}` };
+            // both, this and the texts of the errors, are translated by the admin
+            return { result: 'connected', args: [info.grocy_version.Version] };
         }
         if (command === 'getBatteries') {
             return (this.snapshot?.batteries?.details ?? []).map(battery => ({
