@@ -1,6 +1,6 @@
 {
   "name": "iobroker.grocy",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Connects ioBroker with Grocy: stock, shopping lists, chores, tasks and batteries",
   "author": {
     "name": "Denis Haev",

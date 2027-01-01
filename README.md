@@ -147,7 +147,7 @@ Grocy is a project of Bernd Bestel. Its logo is used under the MIT License of Gr
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.0.3 (2027-01-01)
 - (@GermanBluefox) Objects with custom settings, e.g. for the history, are no longer deleted
 - (@GermanBluefox) Linked battery states only count if the value is acknowledged
 

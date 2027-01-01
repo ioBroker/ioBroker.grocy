@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "grocy",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "news": {
+      "0.0.3": {
+        "en": "Objects with custom settings, e.g. for the history, are no longer deleted\nLinked battery states only count if the value is acknowledged",
+        "de": "Objekte mit eigenen Einstellungen, z. B. für History, werden nicht mehr gelöscht\nVerknüpfte Batterie-Datenpunkte zählen nur, wenn der Wert bestätigt ist",
+        "ru": "Объекты с пользовательскими настройками, например для истории, больше не удаляются\nСвязанные состояния батарей учитываются только с подтверждённым значением",
+        "pt": "Os objetos com definições próprias, por exemplo para o histórico, já não são eliminados\nOs estados de bateria ligados só contam se o valor estiver confirmado",
+        "nl": "Objecten met eigen instellingen, bijvoorbeeld voor de geschiedenis, worden niet meer verwijderd\nGekoppelde batterijstatussen tellen alleen als de waarde bevestigd is",
+        "fr": "Les objets avec des réglages personnalisés, par exemple pour l'historique, ne sont plus supprimés\nLes états de batterie liés ne comptent que si la valeur est confirmée",
+        "it": "Gli oggetti con impostazioni personalizzate, ad esempio per lo storico, non vengono più eliminati\nGli stati delle batterie collegati contano solo se il valore è confermato",
+        "es": "Los objetos con ajustes propios, por ejemplo para el historial, ya no se eliminan\nLos estados de batería vinculados solo cuentan si el valor está confirmado",
+        "pl": "Obiekty z własnymi ustawieniami, np. dla historii, nie są już usuwane\nPowiązane stany baterii liczą się tylko wtedy, gdy wartość jest potwierdzona",
+        "uk": "Об'єкти з власними налаштуваннями, наприклад для історії, більше не видаляються\nПов'язані стани батарей враховуються лише з підтвердженим значенням",
+        "zh-cn": "带有自定义设置（例如历史记录）的对象不再被删除\n关联的电池状态仅在值已确认时才计入"
+      },
       "0.0.2": {
         "en": "Node.js 22.22.2 or newer is required\nThe types are checked in the tests on GitHub",
         "de": "Node.js 22.22.2 oder neuer ist erforderlich\nDie Typen werden in den Tests auf GitHub geprüft",
