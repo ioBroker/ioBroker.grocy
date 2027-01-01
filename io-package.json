@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "grocy",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "news": {
+      "0.0.2": {
+        "en": "Node.js 22.22.2 or newer is required\nThe types are checked in the tests on GitHub",
+        "de": "Node.js 22.22.2 oder neuer ist erforderlich\nDie Typen werden in den Tests auf GitHub geprüft",
+        "ru": "Требуется Node.js 22.22.2 или новее\nТипы проверяются в тестах на GitHub",
+        "pt": "É necessário o Node.js 22.22.2 ou mais recente\nOs tipos são verificados nos testes no GitHub",
+        "nl": "Node.js 22.22.2 of nieuwer is vereist\nDe types worden gecontroleerd in de tests op GitHub",
+        "fr": "Node.js 22.22.2 ou plus récent est requis\nLes types sont vérifiés dans les tests sur GitHub",
+        "it": "È richiesto Node.js 22.22.2 o più recente\nI tipi vengono verificati nei test su GitHub",
+        "es": "Se requiere Node.js 22.22.2 o posterior\nLos tipos se comprueban en las pruebas de GitHub",
+        "pl": "Wymagany jest Node.js 22.22.2 lub nowszy\nTypy są sprawdzane w testach na GitHubie",
+        "uk": "Потрібен Node.js 22.22.2 або новіший\nТипи перевіряються в тестах на GitHub",
+        "zh-cn": "需要 Node.js 22.22.2 或更高版本\nGitHub 上的测试会检查类型"
+      },
       "0.0.1": {
         "en": "initial release",
         "de": "Erstveröffentlichung",
