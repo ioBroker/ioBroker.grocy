@@ -1,0 +1,7 @@
+*.tgz
+.DS_Store
+build/
+node_modules/
+.idea/
+.commitinfo
+tmp/

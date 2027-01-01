@@ -1,0 +1,140 @@
+{
+  "type": "tabs",
+  "i18n": true,
+  "items": {
+    "_connection": {
+      "type": "panel",
+      "label": "Connection",
+      "items": {
+        "url": {
+          "type": "text",
+          "label": "Address of Grocy",
+          "help": "For example http://192.168.1.5:9283",
+          "trim": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "apiKey": {
+          "type": "password",
+          "repeat": false,
+          "visible": true,
+          "label": "API key",
+          "help": "Create it in Grocy: wrench icon at the top right, Manage API keys",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "ignoreCertificate": {
+          "type": "checkbox",
+          "label": "Accept self-signed certificates",
+          "hidden": "!(data.url || '').trim().toLowerCase().startsWith('https:')",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "_test": {
+          "type": "sendTo",
+          "command": "test",
+          "label": "Test connection",
+          "variant": "contained",
+          "showProcess": true,
+          "jsonData": "{\"url\": ${JSON.stringify(data.url || '')}, \"apiKey\": ${JSON.stringify(data.apiKey || '')}, \"ignoreCertificate\": ${!!data.ignoreCertificate}}",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "_dataHeader": {
+          "type": "header",
+          "size": 4,
+          "text": "Data",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "pollInterval": {
+          "type": "number",
+          "min": 10,
+          "max": 86400,
+          "label": "Check for changes every (seconds)",
+          "help": "The data is only read if something has changed in Grocy",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "dueSoonDays": {
+          "type": "number",
+          "min": 1,
+          "max": 365,
+          "label": "Due soon: days before the due date",
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        }
+      }
+    },
+    "_batteries": {
+      "type": "panel",
+      "label": "Batteries",
+      "items": {
+        "_batteriesInfo": {
+          "type": "staticText",
+          "text": "Link the battery states of your devices with the batteries in Grocy. When a low battery is full again, the adapter tracks a charge cycle in Grocy. A charge is low from 20 % and full from 80 %. Low battery indicators (true/false) also work.",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "batteryLinks": {
+          "type": "table",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12,
+          "items": [
+            {
+              "type": "checkbox",
+              "attr": "enabled",
+              "title": "Active",
+              "width": "80px",
+              "default": true
+            },
+            {
+              "type": "selectSendTo",
+              "attr": "batteryId",
+              "title": "Battery in Grocy",
+              "width": "35%",
+              "command": "getBatteries",
+              "noTranslation": true,
+              "manual": true
+            },
+            {
+              "type": "objectId",
+              "attr": "stateId",
+              "title": "State with the battery level",
+              "width": "60%"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

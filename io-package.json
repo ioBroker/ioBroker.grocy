@@ -1,0 +1,203 @@
+{
+  "common": {
+    "name": "grocy",
+    "version": "0.0.1",
+    "news": {
+      "0.0.1": {
+        "en": "initial release",
+        "de": "Erstveröffentlichung",
+        "ru": "Начальный выпуск",
+        "pt": "lançamento inicial",
+        "nl": "Eerste uitgave",
+        "fr": "Première version",
+        "it": "Versione iniziale",
+        "es": "Versión inicial",
+        "pl": "Pierwsze wydanie",
+        "uk": "Початковий випуск",
+        "zh-cn": "首次发布"
+      }
+    },
+    "titleLang": {
+      "en": "Grocy",
+      "de": "Grocy",
+      "ru": "Grocy",
+      "pt": "Grocy",
+      "nl": "Grocy",
+      "fr": "Grocy",
+      "it": "Grocy",
+      "es": "Grocy",
+      "pl": "Grocy",
+      "uk": "Grocy",
+      "zh-cn": "Grocy"
+    },
+    "desc": {
+      "en": "Stock, shopping lists, chores, tasks and batteries of Grocy",
+      "de": "Vorrat, Einkaufslisten, Hausarbeiten, Aufgaben und Batterien aus Grocy",
+      "ru": "Запасы, списки покупок, домашние дела, задачи и батареи из Grocy",
+      "pt": "Stock, listas de compras, tarefas domésticas, tarefas e pilhas do Grocy",
+      "nl": "Voorraad, boodschappenlijsten, klusjes, taken en batterijen van Grocy",
+      "fr": "Stock, listes de courses, corvées, tâches et piles de Grocy",
+      "it": "Scorte, liste della spesa, faccende, attività e batterie di Grocy",
+      "es": "Existencias, listas de la compra, quehaceres, tareas y pilas de Grocy",
+      "pl": "Zapasy, listy zakupów, obowiązki domowe, zadania i baterie z Grocy",
+      "uk": "Запаси, списки покупок, хатні справи, завдання та батареї з Grocy",
+      "zh-cn": "Grocy 的库存、购物清单、家务、任务和电池"
+    },
+    "authors": [
+      "Denis Haev <dogafox@gmail.com>"
+    ],
+    "keywords": [
+      "grocy",
+      "stock",
+      "shopping list",
+      "chores",
+      "household"
+    ],
+    "platform": "Javascript/Node.js",
+    "mode": "daemon",
+    "type": "household",
+    "compact": true,
+    "nogit": true,
+    "connectionType": "local",
+    "dataSource": "poll",
+    "tier": 3,
+    "materialize": false,
+    "adminUI": {
+      "config": "json"
+    },
+    "supportedMessages": {
+      "custom": true
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.6.20"
+      }
+    ],
+    "icon": "grocy.svg",
+    "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.grocy/main/admin/grocy.svg",
+    "readme": "https://github.com/ioBroker/ioBroker.grocy/blob/main/README.md",
+    "loglevel": "info",
+    "enabled": true,
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    }
+  },
+  "native": {
+    "url": "",
+    "apiKey": "",
+    "ignoreCertificate": false,
+    "pollInterval": 60,
+    "dueSoonDays": 5,
+    "batteryLinks": []
+  },
+  "encryptedNative": [
+    "apiKey"
+  ],
+  "protectedNative": [
+    "apiKey"
+  ],
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Information",
+          "de": "Information",
+          "ru": "Информация",
+          "pt": "Informação",
+          "nl": "Informatie",
+          "fr": "Informations",
+          "it": "Informazioni",
+          "es": "Información",
+          "pl": "Informacje",
+          "uk": "Інформація",
+          "zh-cn": "信息"
+        }
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Connected to Grocy",
+          "de": "Mit Grocy verbunden",
+          "ru": "Подключено к Grocy",
+          "pt": "Ligado ao Grocy",
+          "nl": "Verbonden met Grocy",
+          "fr": "Connecté à Grocy",
+          "it": "Connesso a Grocy",
+          "es": "Conectado a Grocy",
+          "pl": "Połączono z Grocy",
+          "uk": "Підключено до Grocy",
+          "zh-cn": "已连接到 Grocy"
+        },
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.version",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Version of Grocy",
+          "de": "Version von Grocy",
+          "ru": "Версия Grocy",
+          "pt": "Versão do Grocy",
+          "nl": "Versie van Grocy",
+          "fr": "Version de Grocy",
+          "it": "Versione di Grocy",
+          "es": "Versión de Grocy",
+          "pl": "Wersja Grocy",
+          "uk": "Версія Grocy",
+          "zh-cn": "Grocy 版本"
+        },
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.lastCommand",
+      "type": "state",
+      "common": {
+        "name": {
+          "en": "Result of the last command",
+          "de": "Ergebnis des letzten Befehls",
+          "ru": "Результат последней команды",
+          "pt": "Resultado do último comando",
+          "nl": "Resultaat van de laatste opdracht",
+          "fr": "Résultat de la dernière commande",
+          "it": "Risultato dell'ultimo comando",
+          "es": "Resultado del último comando",
+          "pl": "Wynik ostatniego polecenia",
+          "uk": "Результат останньої команди",
+          "zh-cn": "上次命令的结果"
+        },
+        "type": "string",
+        "role": "json",
+        "read": true,
+        "write": false,
+        "def": ""
+      },
+      "native": {}
+    }
+  ]
+}
