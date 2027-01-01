@@ -37,6 +37,25 @@ export function isLow(value: unknown, wasLow: boolean | null): boolean | null {
 }
 
 /**
+ * Does the value come from the device? A value that is not acknowledged is normally only a request to the adapter that
+ * owns the state. But some adapters write their own states that way, and nobody acknowledges the states of the user.
+ *
+ * @param id ID of the linked state
+ * @param state Its new value
+ * @param state.ack Is the value acknowledged
+ * @param state.from Who wrote the value
+ */
+export function isMeasured(id: string, state: { ack: boolean; from?: string }): boolean {
+    const [adapter, instance] = id.split('.');
+    return (
+        state.ack ||
+        adapter === '0_userdata' ||
+        adapter === 'javascript' ||
+        state.from === `system.adapter.${adapter}.${instance}`
+    );
+}
+
+/**
  * The usable links of the configuration.
  *
  * @param links Table of the instance settings

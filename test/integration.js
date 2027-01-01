@@ -6,7 +6,7 @@ const { FakeGrocy, KEY } = require('./lib/fake-grocy');
 // Runs the adapter in a temporary js-controller against the recorded answers of Grocy. With GROCY_URL and GROCY_KEY it
 // runs against a real Grocy with demo data. Attention: the test books products, chores, tasks and batteries there!
 const real = process.env.GROCY_URL ? { url: process.env.GROCY_URL, apiKey: process.env.GROCY_KEY } : null;
-const LINKED = '0_userdata.0.battery';
+const LINKED = 'test.0.battery';
 
 tests.integration(path.join(__dirname, '..'), {
     defineAdditionalTests({ suite }) {
@@ -59,6 +59,17 @@ tests.integration(path.join(__dirname, '..'), {
                     common: { name: 'old' },
                     native: {},
                 });
+                // the same with a state that is logged
+                for (const [id, custom] of [
+                    ['tasks.998.dueDate', { 'history.0': { enabled: true } }],
+                    ['tasks.998.complete', undefined],
+                ]) {
+                    await harness.objects.setObjectAsync(`grocy.0.${id}`, {
+                        type: 'state',
+                        common: { name: 'old', type: 'string', role: 'text', read: true, write: false, custom },
+                        native: {},
+                    });
+                }
                 await harness.startAdapterAndWait();
                 await harness.enableSendTo();
                 await waitFor('connection', () => getState('grocy.0.info.connection'));
@@ -75,6 +86,8 @@ tests.integration(path.join(__dirname, '..'), {
                 const button = await getObject('grocy.0.chores.1.execute');
                 assert.equal(button.common.name.de, 'Ausführen');
                 assert.equal(await getObject('grocy.0.tasks.999'), null, 'the old task is deleted');
+                assert.equal(await getObject('grocy.0.tasks.998.complete'), null, 'the old button is deleted');
+                assert.ok(await getObject('grocy.0.tasks.998.dueDate'), 'the state with a history is kept');
             });
 
             it('books a purchase and a consumption', async () => {
@@ -126,6 +139,11 @@ tests.integration(path.join(__dirname, '..'), {
                 this.timeout(30_000);
                 await waitFor('low', async () => (await getState('grocy.0.batteries.2.low')) === true);
                 const last = await getState('grocy.0.batteries.2.lastCharge');
+                // only a request, not the value of the device; the answer of the adapter comes after it has seen it
+                await harness.states.setStateAsync(LINKED, { val: 100, ack: false });
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                await send('open', { product: 'Cookies' });
+                assert.equal(await getState('grocy.0.batteries.2.low'), true);
                 await harness.states.setStateAsync(LINKED, { val: 60, ack: true });
                 await harness.states.setStateAsync(LINKED, { val: 100, ack: true });
                 await waitFor('not low', async () => (await getState('grocy.0.batteries.2.low')) === false);

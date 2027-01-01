@@ -34,6 +34,9 @@ If Grocy runs without URL rewriting (`DISABLE_URL_REWRITING`), add `/index.php` 
 
 Parts that are switched off in the settings of Grocy (feature flags) are not created.
 
+If something is deleted in Grocy, its objects are deleted, too. Objects with custom settings, e.g. for the history, stay
+until these settings are removed.
+
 | State                                                   | Description                                                               |
 |---------------------------------------------------------|---------------------------------------------------------------------------|
 | `info.connection`                                       | Grocy answers and accepts the key                                         |
@@ -129,6 +132,9 @@ Link the battery state of a device with a battery in Grocy in the tab **Batterie
 When a low battery is full again, the adapter tracks a charge cycle in Grocy. It does not if you have already tracked
 it there yourself. This also works if the battery was changed while the adapter was not running.
 
+Only acknowledged values count. States below `0_userdata.0` and `javascript.X`, and values that the owner of the state
+wrote itself, count without it, too.
+
 Some devices report a low battery only for some hours, for example on a cold night. With an indicator this looks like a
 new battery. Use the charge in percent if the device has one.
 
@@ -141,6 +147,10 @@ Grocy is a project of Bernd Bestel. Its logo is used under the MIT License of Gr
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Objects with custom settings, e.g. for the history, are no longer deleted
+- (@GermanBluefox) Linked battery states only count if the value is acknowledged
+
 ### 0.0.2 (2027-01-01)
 - (@GermanBluefox) Node.js 22.22.2 or newer is required
 - (@GermanBluefox) The types are checked in the tests on GitHub

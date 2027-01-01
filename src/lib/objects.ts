@@ -157,3 +157,14 @@ export function buildObjects(view: View, t: Translate, low: ReadonlyMap<number, 
     }
     return defs;
 }
+
+/**
+ * Which objects may be deleted? An object with settings of the user, e.g. for the history, stays and with it
+ * everything above it.
+ *
+ * @param obsolete IDs of the objects that no longer exist in Grocy
+ * @param configured Those of them that have settings of the user
+ */
+export function removableIds(obsolete: string[], configured: string[]): string[] {
+    return obsolete.filter(id => !configured.some(other => other === id || other.startsWith(`${id}.`)));
+}

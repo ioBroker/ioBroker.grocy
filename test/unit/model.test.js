@@ -1,10 +1,10 @@
 const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { readdirSync } = require('node:fs');
-const { isLow, validLinks } = require('../../build/lib/battery-link');
+const { isLow, isMeasured, validLinks } = require('../../build/lib/battery-link');
 const { cleanDate, daysLeft, ServerClock } = require('../../build/lib/dates');
 const { buildView, featureEnabled } = require('../../build/lib/model');
-const { buildObjects, DATA_FOLDERS } = require('../../build/lib/objects');
+const { buildObjects, DATA_FOLDERS, removableIds } = require('../../build/lib/objects');
 const fixture = require('../fixtures/grocy.json');
 
 const NOW = '2027-01-01 14:32:42';
@@ -65,6 +65,15 @@ describe('battery link', () => {
             assert.equal(isLow(value, true), null);
         }
     });
+    it('a mere request is no measured value', () => {
+        assert.equal(isMeasured('hm-rpc.0.A.LOWBAT', { ack: true, from: 'system.adapter.hm-rpc.0' }), true);
+        assert.equal(isMeasured('hm-rpc.0.A.LOWBAT', { ack: false, from: 'system.adapter.admin.0' }), false);
+        assert.equal(isMeasured('hm-rpc.0.A.LOWBAT', { ack: false, from: 'system.adapter.hm-rpc.1' }), false);
+        assert.equal(isMeasured('hm-rpc.0.A.LOWBAT', { ack: false }), false);
+        assert.equal(isMeasured('cloud.0.services.x', { ack: false, from: 'system.adapter.cloud.0' }), true);
+        assert.equal(isMeasured('0_userdata.0.battery', { ack: false, from: 'system.adapter.admin.0' }), true);
+        assert.equal(isMeasured('javascript.0.battery', { ack: false, from: 'system.adapter.admin.0' }), true);
+    });
     it('uses only complete links', () => {
         assert.deepEqual(
             validLinks([
@@ -81,6 +90,15 @@ describe('battery link', () => {
             ],
         );
         assert.deepEqual(validLinks(undefined), []);
+    });
+});
+
+describe('removableIds', () => {
+    it('keeps objects with settings of the user and everything above them', () => {
+        const ids = ['tasks.1', 'tasks.1.dueDate', 'tasks.1.complete', 'tasks.10', 'tasks.10.dueDate'];
+        assert.deepEqual(removableIds(ids, ['tasks.1.dueDate']), ['tasks.1.complete', 'tasks.10', 'tasks.10.dueDate']);
+        assert.deepEqual(removableIds(ids, ['tasks.10']), ['tasks.1', 'tasks.1.dueDate', 'tasks.1.complete', 'tasks.10.dueDate']);
+        assert.deepEqual(removableIds(ids, []), ids);
     });
 });
 

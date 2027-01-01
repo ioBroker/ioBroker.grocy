@@ -2,11 +2,11 @@ import * as utils from '@iobroker/adapter-core';
 import { join } from 'node:path';
 import { Actions, type Input, isCommand, parseInput, type Result } from './lib/actions';
 import type { ApiSystemInfo, ApiTime, Snapshot } from './lib/api-types';
-import { isLow, validLinks } from './lib/battery-link';
+import { isLow, isMeasured, validLinks } from './lib/battery-link';
 import { GrocyClient, GrocyError } from './lib/client';
 import { ServerClock } from './lib/dates';
 import { buildView, featureEnabled } from './lib/model';
-import { buildObjects, DATA_FOLDERS, type ObjectDef } from './lib/objects';
+import { buildObjects, DATA_FOLDERS, type ObjectDef, removableIds } from './lib/objects';
 
 /** Read everything at least this often, even if Grocy reports no change. */
 const FULL_REFRESH_MS = 3600_000;
@@ -43,6 +43,8 @@ class Grocy extends utils.Adapter {
 
     /** IDs of all existing objects below the data folders */
     private existing = new Set<string>();
+    /** Those of them that are only kept because of the settings of the user */
+    private kept = new Set<string>();
     private readonly written = new Map<string, { common: string; value?: ioBroker.StateValue }>();
 
     private links: { batteryId: number; stateId: string }[] = [];
@@ -111,9 +113,9 @@ class Grocy extends utils.Adapter {
         }
     }
 
-    /** Values with a bad quality say nothing about the battery. */
+    /** Values with a bad quality and mere requests say nothing about the battery. */
     private keepLinkValue(id: string, state: ioBroker.State | null | undefined): void {
-        if (state && !state.q && state.val !== null) {
+        if (state && !state.q && state.val !== null && isMeasured(id, state)) {
             this.linkValues.set(id, state.val);
         }
     }
@@ -225,12 +227,26 @@ class Grocy extends utils.Adapter {
             await this.writeObject(def);
         }
         const wanted = new Set(defs.map(def => def.id));
-        for (const id of this.existing) {
-            if (!wanted.has(id)) {
-                await this.delObjectAsync(id);
-                this.existing.delete(id);
-                this.written.delete(id);
+        await this.removeObjects([...this.existing].filter(id => !wanted.has(id)));
+    }
+
+    private async removeObjects(obsolete: string[]): Promise<void> {
+        const configured: string[] = [];
+        for (const id of obsolete) {
+            this.written.delete(id);
+            const custom = (await this.getObjectAsync(id))?.common.custom;
+            if (custom && Object.values(custom).some(settings => !!settings)) {
+                configured.push(id);
+                if (!this.kept.has(id)) {
+                    this.kept.add(id);
+                    this.log.info(`${id} no longer exists in Grocy, but is kept because of its custom settings`);
+                }
             }
+        }
+        for (const id of removableIds(obsolete, configured)) {
+            await this.delObjectAsync(id);
+            this.existing.delete(id);
+            this.kept.delete(id);
         }
     }
 
